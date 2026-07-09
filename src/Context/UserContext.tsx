@@ -15,7 +15,7 @@ export const UserProvider : React.FC<ProvideProps> = ({children}) => {
     //Estado de inicio de sesión
     const [logged, setLogged] = useState<boolean>(false);
     //Estado de la pestaña actual
-    const [curretTab, setCurrentTab] = useState<string>('1');
+    const [currentTab, setCurrentTab] = useState<string>('1');
     //Estado del modal 
     const [modal, setModal] = useState<boolean>(false);
     //Estado del usuario actual
@@ -57,11 +57,11 @@ export const UserProvider : React.FC<ProvideProps> = ({children}) => {
 
     //Actualizar la pestaña de la cuenta
     const updateAccountTab = () => {
-        if(curretTab === '1'){
-            setCurrentTab('2');
-        }else{
-            setCurrentTab('1');
-        }
+        if(currentTab === '1'){
+                setCurrentTab('2');
+            }else{
+                setCurrentTab('1');
+            }
     };
 
     //Iniciar sesión del usuario
@@ -101,7 +101,7 @@ export const UserProvider : React.FC<ProvideProps> = ({children}) => {
             addUser,
             updateUser,
             removeUser,
-            curretTab,
+            currentTab,
             updateAccountTab,
             logged,
             loginUser,

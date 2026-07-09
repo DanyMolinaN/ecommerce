@@ -33,10 +33,7 @@ const Cart: React.FC = () => {
   ) as ProductContextState;
   const { currentUser } = useContext(UserContext) as UserContextState;
 
-  let total: number = 0;
-
   for (let i: number = 0; i < products.length; i++) {
-    total += products[i].price;
     if (products[i].amount < 1) {
       removeProductFromCart(products[i].itemId);
     }
@@ -61,15 +58,7 @@ const Cart: React.FC = () => {
         {products.length !== 0 && id ? (
           <>
             <FormWrapper>
-              <CheckoutForm
-                userId={parseInt(id)}
-                firstName={currentUser.firstName}
-                LastName={currentUser.lastName}
-                email={currentUser.email}
-                phoneNumber={currentUser.phoneNumber}
-                address={currentUser.address}
-                password={currentUser.password}
-              />
+              <CheckoutForm />
             </FormWrapper>
             <BalanceWrapper>
               <CartBalanceCard />

@@ -4,11 +4,17 @@ import { Context } from '../Context/UserContext';
 import { User, UserContextState } from '../Types/User';
 import Navbar from './Navbar/Navbar';
 import Announcement from './Announcement/Announcement';
+import { Routes, Route } from 'react-router-dom';
+import Slider from './Slider/Slider';
+import ProductLayout from './ProductLayout/ProductLayout';
+import UserProfile from './UserProfile/UserProfile';
+import Cart from './Cart/Cart';
+import CheckoutCompleted from './CheckoutCompleted/CheckoutCompleted';
+import Login from './LoginRegister/Login';
 import styled, { ThemeProvider } from 'styled-components';
 import { lightTheme, darkTheme } from './Theme';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
-import { Login } from '@mui/icons-material';
 
 const Container = styled.div`
   background-color: ${(props: any) => props.theme.body};
@@ -37,28 +43,29 @@ const Home: React.FC = () => {
   };
 
   const id: number = Number(localStorage.getItem('curUserI'));
-  const { updateCurrentUser } = useContext(Context) as UserContextState;
+  const { updateCurrentUser, logged } = useContext(Context) as UserContextState;
 
-  const getTheUser = async () => {
-    try {
-      const res = await axios.get<User>('http://localhost:8000/users/user', {
-        headers: { 'Access-Control-Allow-Origin': '*' },
-        params: { id },
-      });
-      const tUser = res.data;
-      if (tUser) {
-        updateCurrentUser(tUser);
-      }
-    } catch (e) {
-      // TODO
-    }
-  };
-
+  // fetch current user and theme when id changes
   useEffect(() => {
-    void getTheUser();
+    const fetchUser = async () => {
+      try {
+        const res = await axios.get<User>('http://localhost:8000/users/user', {
+          headers: { 'Access-Control-Allow-Origin': '*' },
+          params: { id },
+        });
+        const tUser = res.data;
+        if (tUser) {
+          updateCurrentUser(tUser);
+        }
+      } catch (e) {
+        // eslint-disable-next-line no-console
+        console.error('getTheUser error', e);
+      }
+    };
+    void fetchUser();
     const storedTheme = localStorage.getItem('theme') || 'light';
     setTheme(storedTheme);
-  }, [id]);
+  }, [id, updateCurrentUser]);
 
   return (
     <ThemeProvider theme={theme === 'light' ? lightTheme : darkTheme}>
@@ -73,9 +80,14 @@ const Home: React.FC = () => {
         <Announcement />
         <Navbar />
         <Routes>
-            <Routes path='/' element={<Slider />}/>
-            <Routes path='/cart' element={<Cart />}/>
-            <Routes path='/login' element={<Login />}/>
+           <Route path='/' element={<Slider />} />
+<Route path='/shop' element={<ProductLayout />} />
+{ logged && localStorage.getItem("curUserL") === "true" ?
+  <Route path='/profile' element={<UserProfile />} />
+: null }
+<Route path='/cart' element={<Cart />} />
+<Route path='/login' element={<Login />} />
+<Route path='/success' element={<CheckoutCompleted />} />
         </Routes>
         </Container>
     </ThemeProvider>

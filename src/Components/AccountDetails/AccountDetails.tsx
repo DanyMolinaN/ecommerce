@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useCallback } from "react";
 import { Context } from "../../Context/UserContext";
 import { User, UserContextState } from "../../Types/User";
 import axios from "axios";
@@ -7,8 +7,8 @@ import styled, { keyframes } from "styled-components";
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 
 const textAppear = keyframes`
-  0% {opacity: 0%},
-  100% {opacity: 100%},
+  0% { opacity: 0%; }
+  100% { opacity: 100%; }
 `;
 const Container = styled.div`
   background-color: ${(props) => props.theme.body};
@@ -81,64 +81,92 @@ const AccountDetails: React.FC = () => {
 
   const [inputEmail, setInputEmail] = useState<string>(currentUser.email);
   const [inputAddress, setInputAddress] = useState<string>(currentUser.address);
-  const [inputPhoneNumber, setInputPhoneNumber] = useState<string>(
-    currentUser.phoneNumber
-  );
-  const [inputFirstName, setInputFirstName] = useState<string>(
-    currentUser.firstName
-  );
-};
-const handleLastNameChange = (e: React.FormEvent<HTMLInputElement>) => {
-  setInputLastName(e.currentTarget.value);
-  if (e.currentTarget.value.length > 0) {
-    updateCurrentUser({ ...currentUser, lastName: e.currentTarget.value });
-  }
-};
+  const [inputPhoneNumber, setInputPhoneNumber] = useState<string>(currentUser.phoneNumber);
+  const [inputFirstName, setInputFirstName] = useState<string>(currentUser.firstName);
+  const [inputLastName, setInputLastName] = useState<string>(currentUser.lastName);
 
-const handleSubmit = (e: any) => {
-  e.preventDefault();
-};
+  const handleLastNameChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const v = e.currentTarget.value;
+    setInputLastName(v);
+    if (v.length > 0) {
+      updateCurrentUser({ ...currentUser, lastName: v });
+    }
+  };
 
-const handleSave = async () => {
-  try{
-    const { data } = await axios.put<User>(
-      "http://localhost:8000/users/update",
-      {
-        userId : currentUser.userId,
+  const handleEmailChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const v = e.currentTarget.value;
+    setInputEmail(v);
+    if (v.length > 0) {
+      updateCurrentUser({ ...currentUser, email: v });
+    }
+  };
+
+  const handleAddressChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const v = e.currentTarget.value;
+    setInputAddress(v);
+    if (v.length > 0) {
+      updateCurrentUser({ ...currentUser, address: v });
+    }
+  };
+
+  const handlePhoneNumberChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const v = e.currentTarget.value;
+    setInputPhoneNumber(v);
+    if (v.length > 0) {
+      updateCurrentUser({ ...currentUser, phoneNumber: v });
+    }
+  };
+
+  const handleFirstNameChange = (e: React.FormEvent<HTMLInputElement>) => {
+    const v = e.currentTarget.value;
+    setInputFirstName(v);
+    if (v.length > 0) {
+      updateCurrentUser({ ...currentUser, firstName: v });
+    }
+  };
+
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
+  };
+
+  const handleSave = useCallback(async () => {
+    try {
+      const { data } = await axios.put<User>("http://localhost:8000/users/update", {
+        userId: currentUser.userId,
         firstName: inputFirstName,
         lastName: inputLastName,
         email: inputEmail,
         address: inputAddress,
         phoneNumber: inputPhoneNumber,
+      });
+      setInputEmail(data.email);
+      setInputAddress(data.address);
+      setInputPhoneNumber(data.phoneNumber);
+      setInputFirstName(data.firstName);
+      setInputLastName(data.lastName);
+      return data;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        // eslint-disable-next-line no-console
+        console.error('Error message: ', error.message);
+        return error.message;
+      } else {
+        // eslint-disable-next-line no-console
+        console.error('Unexpected error: ', error);
+        return 'An unexpected error occurred';
       }
-    );
-    setInputEmail(data.email);
-    setInputAddress(data.address);
-    setInputPhoneNumber(data.phoneNumber);
-    setInputFirstName(data.firstName);
-    setInputLastName(data.lastName);
-    return data;
-  } catch (error){
-    if (axios.isAxiosError(error)){
-      console.log("Error message: ", error.message);
-      return error.message;
     }
-    else{
-      console.log("Unexpected error: ", error);
-      return "An unexptected error occurred";
-    }
-  }
-};
+  }, [currentUser.userId, inputFirstName, inputLastName, inputEmail, inputAddress, inputPhoneNumber]);
 
-const handleModal = () => {
-  displayModal(true);
-};
+  const handleModal = () => {
+    displayModal(true);
+  };
 
-useEffect(() => {
-  handleSave();
-}, []);
+  useEffect(() => {
+    void handleSave();
+  }, [handleSave]);
 
-return (
+  return (
   <Container>
     <Title>
       <Person2OutlinedIcon style={{ fontSize: "2rem" }}> MY ACCOUNT DETAILS</Person2OutlinedIcon>

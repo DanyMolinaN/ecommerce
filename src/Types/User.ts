@@ -16,7 +16,7 @@ export interface UserContextState {
     updateCurrentUser: (user: User) => void;
     loginUser:(user: User) => void;
     logoutUser:() => void;
-    curretTab: string;
+    currentTab: string;
     addUser:(user: User) => void;
     updateUser:(id: User) => void;
     removeUser:(id: number) => void;
