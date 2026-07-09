@@ -11,7 +11,8 @@ const Container = styled.div`
 
 const Wrapper = styled.div`
   height: fit-content;
-  width: 400px;
+  width: min(400px, 95%);
+  max-width: 420px;
   margin-top: 50px;
   padding: 5px;
   border-radius: 5px;

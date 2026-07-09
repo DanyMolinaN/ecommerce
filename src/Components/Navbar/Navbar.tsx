@@ -7,14 +7,15 @@ import { Context as ProductContext } from '../../Context/ProductContext';
 import { ProductContextState } from '../../Types/Product';
 
 const Container = styled.div`
-  height: 80px;
-  background-color: ${(props: any) => props.theme.body};
+  height: 76px;
+  background-color: ${(props: any) => props.theme.background};
   color: ${(props: any) => props.theme.text};
   position: sticky;
-  z-index: 2;
-  width: 100vw;
+  z-index: 1000;
+  width: 100%;
   top: 0;
-  border-bottom: 2px solid ${(props: any) => props.theme.border};
+  box-shadow: 0 4px 24px rgba(12, 17, 23, 0.12);
+  border-bottom: 1px solid ${(props: any) => props.theme.border};
 `;
 
 const Wrapper = styled.div`
@@ -23,27 +24,56 @@ const Wrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  @media (max-width: 768px) {
+    padding: 10px 14px;
+    justify-content: center;
+  }
 `;
 
 const Left = styled.div`
   flex: 1;
   display: flex;
   align-items: center;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    flex: 1 1 100%;
+  }
 `;
 
 const SearchContainer = styled.form`
   border: 1px solid ${(props: any) => props.theme.border};
   display: flex;
   align-items: center;
-  margin-left: 25px;
-  padding: 5px 10px;
-  border-radius: 5px;
+  margin-left: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.02);
+  transition: box-shadow 150ms ease-in-out, transform 150ms ease;
+  width: 100%;
+  max-width: 420px;
+
+  &:focus-within {
+    box-shadow: 0 6px 18px rgba(11,105,255,0.12);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 480px) {
+    margin-left: 0;
+    padding: 6px 10px;
+  }
 `;
 
 const Input = styled.input`
   border: none;
   background: transparent;
   color: ${(props: any) => props.theme.text};
+  min-width: 90px;
+  flex: 1;
+  font-size: 0.95rem;
   &:focus {
     outline: none;
     background: transparent;
@@ -56,6 +86,9 @@ const Button = styled.button`
   display: flex;
   align-items: center;
   cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  &:hover { background: rgba(0,0,0,0.03); }
 `;
 
 const Center = styled.div`
@@ -68,9 +101,11 @@ const Center = styled.div`
 
 const Logo = styled.p`
   align-self: center;
-  letter-spacing: 6px;
-  font-size: 2.2em;
+  letter-spacing: 4px;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 800;
   color: ${(props: any) => props.theme.text};
+  margin: 0;
 `;
 
 const LogoMirror = styled.p`
@@ -81,6 +116,10 @@ const LogoMirror = styled.p`
   ${(props: any) => props.theme.gradient};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const Right = styled.div`
@@ -88,12 +127,23 @@ const Right = styled.div`
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 12px;
 `;
 
 const MenuItem = styled.div`
   font-size: 14px;
   cursor: pointer;
-  margin-left: 24px;
+  margin-left: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  transition: background 150ms ease, transform 150ms ease;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    background: rgba(11, 105, 255, 0.08);
+    transform: translateY(-1px);
+  }
 `;
 
 const Navbar: React.FC = () => {

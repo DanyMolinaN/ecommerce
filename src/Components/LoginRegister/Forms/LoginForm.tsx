@@ -1,10 +1,9 @@
 import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import styled, { keyframes } from 'styled-components';
-import bcrypt from 'bcryptjs';
 import { UserContextState } from '../../../Types/User';
 import { Context } from '../../../Context/UserContext';
+import api from '../../../api/client';
 
 const fadeIn = keyframes`
   0% { opacity: 0; }
@@ -81,28 +80,14 @@ const LoginForm: React.FC = () => {
     }
   };
 
-  const handleEncryptPassword = async (plainPassword: string) => {
-    const saltRounds = 10;
-    try {
-      return await bcrypt.hash(plainPassword, saltRounds);
-    } catch (error) {
-      console.error('Error al encriptar contraseña:', error);
-      return plainPassword;
-    }
-  };
-
   const handleLogin = async () => {
-    const hashedPassword = await handleEncryptPassword(password);
     const login = {
       email,
-      password: hashedPassword,
+      password,
     };
 
     try {
-      const headers = {
-        'Access-Control-Allow-Origin': '*',
-      };
-      const res = await axios.post(`${process.env.REACT_APP_API_URL}/users/login`, login, { headers });
+      const res = await api.post('/users/login', login);
       const user = res.data;
 
       if (user) {

@@ -61,18 +61,18 @@ const Arrow = styled.button<{ direction: string }>`
   border: none;
 `;
 
-const Wrapper = styled.div<{ slideIndex: number }>`
+const Wrapper = styled.div<{ $slideIndex: number }>`
   height: 100%;
   display: flex;
-  transition: all 1.3s ease;
-  transform: translateX(${(props) => props.slideIndex * -100}vw);
+  transition: all 1.2s ease;
+  transform: translateX(${(props) => props.$slideIndex * -100}vw);
 `;
 
-const Slide = styled.div<{ bg: string }>`
+const Slide = styled.div<{ $bg: string }>`
   display: flex;
   width: 100vw;
-  height: 100vh;
-  background-color: #${(props) => props.bg};
+  min-height: 80vh;
+  background-color: #${(props) => props.$bg};
   align-items: center;
   justify-content: center;
   padding: 40px;
@@ -145,9 +145,9 @@ const Slider: React.FC = () => {
         ←
       </Arrow>
 
-      <Wrapper slideIndex={slideIndex}>
+      <Wrapper $slideIndex={slideIndex}>
         {slides.map((slide) => (
-          <Slide key={slide.title} bg={slide.bg}>
+          <Slide key={slide.title} $bg={slide.bg}>
             <InfoContainer>
               <Title>{slide.title}</Title>
               <Desc>{slide.desc}</Desc>

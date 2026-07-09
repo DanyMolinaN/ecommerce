@@ -1,4 +1,4 @@
-import React,{ useState } from 'react';
+import React,{ useEffect, useState } from 'react';
 import {Product, ProductContextState} from '../Types/Product';
 
 interface ProvideProps{
@@ -20,50 +20,43 @@ const ProductProvider : React.FC<ProvideProps> = ({children}) => {
 
     //Agregar un producto al carrito
     const addProductToCart = (product: Product) => {
-        const addedProduct: Product = {
-            itemId: product.itemId,
-            imageUrl: product.imageUrl,
-            name: product.name,
-            description: product.description,
-            price: product.price,
-            amount: product.amount,
-        };
-        let addProduct: boolean = true;
-        for (let i: number = 0; i < products.length; i++) {
-            if (products[i].itemId === addedProduct.itemId) {
-                products[i].amount++;
-                addProduct = false;
-            }
-        }
-        if (addProduct) {
-            setProducts([...products, addedProduct]);
+        const exists = products.find((p) => p.itemId === product.itemId);
+        if (exists) {
+            setProducts(
+                products.map((p) =>
+                    p.itemId === product.itemId ? { ...p, amount: p.amount + 1 } : p
+                )
+            );
+        } else {
+            setProducts([...products, { ...product, amount: 1 }]);
         }
     };
 
     //Eliminar un producto del carrito
     const removeProductFromCart = (productId: number) => {
-        setProducts(products.filter((product: Product) => product.itemId !== productId));
+        setProducts((prevProducts) => prevProducts.filter((product: Product) => product.itemId !== productId));
     };
 
-    //Elminar todos los productos del carrito
     const removeAllProductsFromCart = () => {
         setProducts([]);
         setCartNumber(0);
     };
 
-    const itemsInCart = (n: number) => {
-        setCartNumber(cartNumber + n);
-        return cartNumber;
+    const itemsInCart = (_n: number): number => {
+        const totalItems = products.reduce((sum, product) => sum + product.amount, 0);
+        return totalItems;
     };
 
     //Actualizar la cantidad de un producto en el carrito
     const updateAmount = (productId: number, n: number) => {
-        for (let i: number = 0; i < products.length; i++) {
-            if (productId === products[i].itemId) {
-                products[i].amount = n;
-            }
-        }
-    }
+        setProducts((prevProducts) =>
+            prevProducts
+                .map((p) =>
+                    p.itemId === productId ? { ...p, amount: p.amount + n } : p
+                )
+                .filter((p) => p.amount > 0)
+        );
+    };
     //Calcular el total del carrito
     const cartTotal = (products: Product[]): number => {
         let total: number = 0;
@@ -73,11 +66,13 @@ const ProductProvider : React.FC<ProvideProps> = ({children}) => {
         return total;
     }
 
-    //Realizar una busqueda de productos
+    useEffect(() => {
+        const totalItems = products.reduce((sum, product) => sum + product.amount, 0);
+        setCartNumber(totalItems);
+    }, [products]);
+
     const itemSearch = (e: string) => {
-        if (e){
-            setSearch(e);
-        }
+        setSearch(e);
     }
 
     return (

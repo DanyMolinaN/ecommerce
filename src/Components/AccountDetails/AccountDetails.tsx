@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useState, useCallback } from "react";
+import axios from "axios";
 import { Context } from "../../Context/UserContext";
 import { User, UserContextState } from "../../Types/User";
-import axios from "axios";
+import api from "../../api/client";
 
 import styled, { keyframes } from "styled-components";
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
@@ -14,15 +15,22 @@ const Container = styled.div`
   background-color: ${(props) => props.theme.body};
   color: ${(props) => props.theme.text};
   box-shadow: 0 0 10px 2px rgba(0,0,0,0.2);
-  width: 600px;
-  margin-top: 10px;
+  width: min(600px, 100%);
+  margin: 10px auto;
+  padding: 20px 15px;
   height: fit-content;
   animation: ${textAppear} 0.5s;
+  box-sizing: border-box;
 `;
 const Title = styled.div`
   padding: 30px 25px 10px;
   font-weight: bold;
   font-size: 2em;
+
+  @media (max-width: 480px) {
+    padding: 20px 10px 8px;
+    font-size: 1.6rem;
+  }
 `;
 const Information = styled.div`
   display: flex;
@@ -131,7 +139,7 @@ const AccountDetails: React.FC = () => {
 
   const handleSave = useCallback(async () => {
     try {
-      const { data } = await axios.put<User>("http://localhost:8000/users/update", {
+      const { data } = await api.put<User>('/users/update', {
         userId: currentUser.userId,
         firstName: inputFirstName,
         lastName: inputLastName,
@@ -144,6 +152,7 @@ const AccountDetails: React.FC = () => {
       setInputPhoneNumber(data.phoneNumber);
       setInputFirstName(data.firstName);
       setInputLastName(data.lastName);
+      updateCurrentUser(data);
       return data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -156,15 +165,19 @@ const AccountDetails: React.FC = () => {
         return 'An unexpected error occurred';
       }
     }
-  }, [currentUser.userId, inputFirstName, inputLastName, inputEmail, inputAddress, inputPhoneNumber]);
+  }, [currentUser.userId, inputFirstName, inputLastName, inputEmail, inputAddress, inputPhoneNumber, updateCurrentUser]);
 
   const handleModal = () => {
     displayModal(true);
   };
 
   useEffect(() => {
-    void handleSave();
-  }, [handleSave]);
+    setInputEmail(currentUser.email);
+    setInputAddress(currentUser.address);
+    setInputPhoneNumber(currentUser.phoneNumber);
+    setInputFirstName(currentUser.firstName);
+    setInputLastName(currentUser.lastName);
+  }, [currentUser]);
 
   return (
   <Container>

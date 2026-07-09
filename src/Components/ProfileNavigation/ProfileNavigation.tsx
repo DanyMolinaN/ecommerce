@@ -102,18 +102,18 @@ return(
     <Greeting>
       <GreetingIcon>
         <GreetingInitials>
-          {currentUser.firstName[0].toUpperCase()}
-          {currentUser.lastName[0].toUpperCase()}
+          {currentUser.firstName && currentUser.firstName.length > 0 ? currentUser.firstName[0].toUpperCase() : ""}
+          {currentUser.lastName && currentUser.lastName.length > 0 ? currentUser.lastName[0].toUpperCase() : ""}
         </GreetingInitials>
       </GreetingIcon>
       <GreetingName>
         <Hi>Hi,</Hi>
         <Name>
-          { currentUser.firstName[0].toUpperCase() + 
-            currentUser.firstName.slice(1).toLowerCase() }
+          { currentUser.firstName && currentUser.firstName.length > 0 ? 
+            currentUser.firstName[0].toUpperCase() + currentUser.firstName.slice(1).toLowerCase() : "" }
           {" "}
-          { currentUser.lastName[0].toUpperCase() + 
-            currentUser.lastName.slice(1).toLowerCase() }
+          { currentUser.lastName && currentUser.lastName.length > 0 ? 
+            currentUser.lastName[0].toUpperCase() + currentUser.lastName.slice(1).toLowerCase() : "" }
         </Name>
       </GreetingName>
     </Greeting>

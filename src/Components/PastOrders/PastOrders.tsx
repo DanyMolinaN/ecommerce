@@ -1,5 +1,6 @@
-import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
+import axios from "axios";
+import api from "../../api/client";
 
 import { Context } from "../../Context/UserContext";
 import { UserContextState } from "../../Types/User";
@@ -10,7 +11,10 @@ import NoPastOrder from "../NoPastOrder/NoPastOrder";
 import styled from "styled-components";
 
 const Container = styled.div`
-  width: 600px;
+  width: min(600px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 15px;
 `;
 
 const PastOrders : React.FC = () =>{
@@ -23,20 +27,14 @@ const PastOrders : React.FC = () =>{
     useEffect(()=>{
       const fetchReceipts = async () => {
         try{
-          const { data } = await axios.get<Receipt[]>(
-            "http://localhost:8000/receipts/readuser",
-            {
-              headers: { "Acces-Control-Allow-Origin": "*" },
-              params: { id: currentUser.userId},
-            }
-          );
+          const { data } = await api.get<Receipt[]>('/receipts/readuser', {
+            params: { id: currentUser.userId },
+          });
           setReceiptData(data);
         } catch (error){
           if (axios.isAxiosError(error)){
-            // eslint-disable-next-line no-console
             console.error("Error message: ", error.message);
           } else {
-            // eslint-disable-next-line no-console
             console.error("Unexpected error: ", error);
           }
         }

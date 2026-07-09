@@ -7,14 +7,18 @@ const Container = styled.div`
   width: 100%;
   border-bottom: 1px solid ${(props: any) => props.theme.border};
   background-color: ${(props: any) => props.theme.body};
+  transition: background 180ms ease;
+  &:hover {
+    background: rgba(15, 23, 42, 0.02);
+  }
 `;
 
 const Wrapper = styled.div`
   display: flex;
   align-items: center;
-  margin: 10px;
+  margin: 12px 0;
   width: 100%;
-  padding-inline: 20px;
+  padding: 20px;
 `;
 
 const DescriptionWrapper = styled.div`
@@ -30,6 +34,7 @@ const ImageContainer = styled.div`
 
 const Image = styled.img`
   height: 100%;
+  border-radius: 14px;
 `;
 
 const Title = styled.div`
@@ -40,8 +45,9 @@ const Title = styled.div`
 
 const CostWrapper = styled.div`
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
+  gap: 12px;
 `;
 
 const Price = styled.p`
@@ -83,8 +89,13 @@ const DeleteButton = styled.button`
   background: transparent;
   border: none;
   cursor: pointer;
-  color: red;
-  font-size: 20px;
+  color: #ef4444;
+  font-size: 22px;
+  padding: 4px;
+  transition: transform 150ms ease;
+  &:hover {
+    transform: scale(1.1);
+  }
 `;
 
 const CartCard: React.FC<Product> = ({

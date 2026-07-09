@@ -7,9 +7,12 @@ const fadeIn = keyframes`
 `
 
 const Container = styled.div`
-  width: 600px;
+  width: min(600px, 100%);
   background-color: ${(props) => props.theme.body};
   animation: ${fadeIn} 1s;
+  margin: 0 auto;
+  padding: 20px 15px;
+  box-sizing: border-box;
 `
 
 const Wrapper = styled.div`
@@ -17,7 +20,7 @@ const Wrapper = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 30vh;
+  min-height: 30vh;
 `
 
 const NoPastOrder: React.FC = () => {

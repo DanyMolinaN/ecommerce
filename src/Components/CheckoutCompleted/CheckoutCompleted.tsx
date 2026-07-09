@@ -5,16 +5,17 @@ import styled from 'styled-components'
 const Container = styled.div`
   display: flex;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
   background-color: ${(props) => props.theme.background};
   color: ${(props) => props.theme.text};
+  padding: 40px 20px;
 `;
 
 const Wrapper = styled.div`
   height: fit-content;
-  width: 400px;
+  width: min(400px, 100%);
   margin-top: 50px;
-  padding: 40px;
+  padding: 30px;
   border-radius: 5px;
   background-color: ${(props) => props.theme.body};
   box-shadow: 0 0 10px 3px rgba(0,0,0,0.2);
@@ -22,6 +23,11 @@ const Wrapper = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+
+  @media (max-width: 480px) {
+    margin-top: 20px;
+    padding: 20px;
+  }
 `;
 
 const Content = styled.div`

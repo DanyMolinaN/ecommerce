@@ -1,6 +1,6 @@
-import axios from "axios";
 import React, { useEffect, useContext, useState } from "react";
 import { Context } from "../../Context/UserContext";
+import api from "../../api/client";
 import { UserContextState, User } from "../../Types/User";
 
 import styled, { keyframes } from "styled-components";
@@ -16,22 +16,27 @@ const textAppear = keyframes`
 `;
 
 const Container = styled.div`
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   background-color: ${(props) => props.theme.background};
   color: ${(props) => props.theme.text};
-  overflow: scroll;
+  overflow: auto;
+  padding: 30px 15px 50px;
   animation: ${textAppear} 1s;
 `;
 
 const Wrapper = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
   margin-block: 50px;
   height: fit-content;
+  justify-content: center;
 `;
 
 const ReceiptWrapper = styled.div`
+  width: min(640px, 100%);
   margin-top: 10px;
   background-color: ${(props) => props.theme.background};
   height: fit-content;
@@ -51,19 +56,19 @@ export const UserProfile : React.FC = () => {
   }, [currentUser, updateCurrentUser]);
 
   useEffect(() => {
+    if (!id || id <= 0) {
+      setLoading(false);
+      return;
+    }
     const fetchUser = async () => {
       try {
-        const res = await axios.get<User>("http://localhost:8000/users/user", {
-          headers: { "Access-Control-Allow-Origin": "*" },
-          params: { id: id },
-        });
+        const res = await api.get<User>('/users/user', { params: { id } });
         const userData = res.data;
         if (userData) {
           updateCurrentUser(userData);
         }
         setLoading(false);
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error('UserProfile get user error', error);
         setLoading(false);
       }

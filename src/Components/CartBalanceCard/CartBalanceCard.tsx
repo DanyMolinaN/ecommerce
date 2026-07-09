@@ -10,19 +10,23 @@ const fadeIn = keyframes`
 `;
 
 const Container = styled.div`
-  width: 300px;
+  width: min(340px, 100%);
   display: flex;
   flex-direction: column;
-  padding: 5px;
-  box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.2);
-  margin-bottom: 50px;
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+  margin: 0 auto 40px;
   background-color: ${(props: any) => props.theme.body};
-  animation: ${fadeIn} 1s;
+  border-radius: 28px;
+  animation: ${fadeIn} 1s ease;
 `;
 
 const CartBalance = styled.h3`
-  padding: 3px;
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+  font-weight: 800;
   border-bottom: 1px solid ${(props: any) => props.theme.border};
+  padding-bottom: 12px;
 `;
 
 const Wrapper = styled.div`
@@ -36,7 +40,7 @@ const Wrapper = styled.div`
 const BottomWrapper = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: 5px;
+  padding: 12px 0;
   border-bottom: 1px solid ${(props: any) => props.theme.border};
 `;
 

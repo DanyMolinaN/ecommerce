@@ -17,12 +17,14 @@ const Container = styled.div`
 const Wrapper = styled.div`
   background-color: ${(props) => props.theme.body};
   color: ${(props) => props.theme.text};
-  height: 30vh;
-  width: 20vw;
+  width: min(400px, 90%);
+  max-width: 420px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 `
 
 const Content = styled.div`

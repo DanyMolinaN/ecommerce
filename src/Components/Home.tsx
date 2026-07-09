@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
-import axios from 'axios';
 import { Context } from '../Context/UserContext';
+import api from '../api/client';
 import { User, UserContextState } from '../Types/User';
 import Navbar from './Navbar/Navbar';
 import Announcement from './Announcement/Announcement';
@@ -13,6 +13,7 @@ import CheckoutCompleted from './CheckoutCompleted/CheckoutCompleted';
 import Login from './LoginRegister/Login';
 import styled, { ThemeProvider } from 'styled-components';
 import { lightTheme, darkTheme } from './Theme';
+import { GlobalStyles } from './globalStyles';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 
@@ -43,53 +44,57 @@ const Home: React.FC = () => {
   };
 
   const id: number = Number(localStorage.getItem('curUserI'));
-  const { updateCurrentUser, logged } = useContext(Context) as UserContextState;
+  const { updateCurrentUser, loginUser, logged } = useContext(Context) as UserContextState;
 
   // fetch current user and theme when id changes
   useEffect(() => {
+    const storedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(storedTheme);
+
+    if (!id || id <= 0) {
+      return;
+    }
+
     const fetchUser = async () => {
       try {
-        const res = await axios.get<User>('http://localhost:8000/users/user', {
-          headers: { 'Access-Control-Allow-Origin': '*' },
-          params: { id },
-        });
+        const res = await api.get<User>('/users/user', { params: { id } });
         const tUser = res.data;
         if (tUser) {
-          updateCurrentUser(tUser);
+          if (localStorage.getItem('curUserL') === 'true') {
+            loginUser(tUser);
+          } else {
+            updateCurrentUser(tUser);
+          }
         }
       } catch (e) {
-        // eslint-disable-next-line no-console
         console.error('getTheUser error', e);
       }
     };
     void fetchUser();
-    const storedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(storedTheme);
-  }, [id, updateCurrentUser]);
+  }, [id, updateCurrentUser, loginUser]);
 
   return (
     <ThemeProvider theme={theme === 'light' ? lightTheme : darkTheme}>
+      <GlobalStyles />
       <ThemeButton onClick={themeToggler}>
         {theme === 'light' ? (
-          <DarkModeOutlined style={{ fontSize: '3em', borderRadius: '50%', backgroundColor: 'transparent', color: '#333' }} />
+          <DarkModeOutlined style={{ fontSize: '2.6em', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.85)', color: '#0f172a', padding: 8 }} />
         ) : (
-          <LightModeOutlined style={{ fontSize: '3em', borderRadius: '50%', backgroundColor: 'transparent', color: 'white' }} />
+          <LightModeOutlined style={{ fontSize: '2.6em', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.08)', color: 'white', padding: 8 }} />
         )}
       </ThemeButton>
       <Container>
         <Announcement />
         <Navbar />
         <Routes>
-           <Route path='/' element={<Slider />} />
-<Route path='/shop' element={<ProductLayout />} />
-{ logged && localStorage.getItem("curUserL") === "true" ?
-  <Route path='/profile' element={<UserProfile />} />
-: null }
-<Route path='/cart' element={<Cart />} />
-<Route path='/login' element={<Login />} />
-<Route path='/success' element={<CheckoutCompleted />} />
+          <Route path='/' element={<Slider />} />
+          <Route path='/shop' element={<ProductLayout />} />
+          { logged && localStorage.getItem('curUserL') === 'true' ? <Route path='/profile' element={<UserProfile />} /> : null }
+          <Route path='/cart' element={<Cart />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/success' element={<CheckoutCompleted />} />
         </Routes>
-        </Container>
+      </Container>
     </ThemeProvider>
   );
 };

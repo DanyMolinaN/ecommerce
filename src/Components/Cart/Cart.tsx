@@ -16,15 +16,25 @@ const Container = styled.div`
   color: ${(props) => props.theme.text};
   justify-content: center;
   padding-block: 50px;
-  width: 100vw;
-  height: 100vh;
-  overflow: scroll;
+  width: 100%;
+  min-height: 100vh;
+  overflow: auto;
+  flex-wrap: wrap;
+  gap: 24px;
+  box-sizing: border-box;
 `;
 const FormWrapper = styled.div`
   margin-right: 50px;
   height: fit-content;
+  width: min(520px, 100%);
+
+  @media (max-width: 768px) {
+    margin-right: 0;
+  }
 `;
-const BalanceWrapper = styled.div``;
+const BalanceWrapper = styled.div`
+  width: min(360px, 100%);
+`;
 
 const Cart: React.FC = () => {
 
